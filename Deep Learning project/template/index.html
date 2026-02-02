@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+        }
+
+        /* Navbar Styling */
+        nav {
+            background-color: #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            color: #ccc;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            margin-right: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #bbb;
+            margin-right: 15px;
+            font-size: 0.95rem;
+            text-transform: lowercase;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 5px;
+        }
+
+        .search-container input {
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: none;
+            outline: none;
+        }
+
+        .search-container button {
+            padding: 5px 15px;
+            background-color: #1a5c4e; /* Dark teal */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Main Content Styling */
+        .header-section {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .header-section h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .header-section h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+        }
+
+        /* Form Container Styling */
+        .form-container {
+            background-color: #000;
+            color: white;
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            margin-bottom: 50px;
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        /* Grid System for Inputs */
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two equal columns */
+            column-gap: 40px;
+            row-gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            margin-bottom: 8px;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .input-group input {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .input-group input::placeholder {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* PREDICT BUTTON STYLING */
+        .btn-container {
+            display: flex;
+            align-items: flex-end; /* Aligns button to bottom of container */
+        }
+
+        .predict-btn {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            background-color: #1a5c4e; /* Matches header button */
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 32px; /* To align with input boxes visually */
+        }
+
+        .predict-btn:hover {
+            background-color: #24806c;
+        }
+
+        .predict-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <div class="logo">House Price</div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">about</a>
+                <a href="#">documentation</a>
+                <a href="#">ANN demo</a>
+            </div>
+        </div>
+        <div class="search-container">
+            <input type="text" placeholder="Search">
+            <button>Search</button>
+        </div>
+    </nav>
+
+    <div class="header-section">
+        <h1>Deep Learning Projects</h1>
+        <h2>House Price Prediction using ANN</h2>
+    </div>
+
+    <div class="form-container">
+        <h3 class="form-title">fill all values</h3>
+
+        <form id="predictionForm">
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>longitude</label>
+                    <input type="text" id="longitude">
+                </div>
+                <div class="input-group">
+                    <label>latitude</label>
+                    <input type="text" id="latitude">
+                </div>
+
+                <div class="input-group">
+                    <label>house age</label>
+                    <input type="text" id="house_age">
+                </div>
+                <div class="input-group">
+                    <label>house rooms</label>
+                    <input type="text" id="house_rooms">
+                </div>
+
+                <div class="input-group">
+                    <label>total bedrooms</label>
+                    <input type="text" id="total_bedrooms">
+                </div>
+                <div class="input-group">
+                    <label>population</label>
+                    <input type="text" id="population">
+                </div>
+
+                <div class="input-group">
+                    <label>house holds</label>
+                    <input type="text" id="house_holds">
+                </div>
+                <div class="input-group">
+                    <label>medianincome</label>
+                    <input type="text" id="medianincome">
+                </div>
+
+                <div class="input-group">
+                    <label>ocean_proximity</label>
+                    <input type="text" id="ocean_proximity" placeholder="1:inland, 2:near ocean, 3: near bay, 4:iland">
+                </div>
+
+                <div class="input-group btn-container">
+                    <button type="button" class="predict-btn" onclick="onPredictClick()">Predict Price</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function onPredictClick() {
+            // 1. Get values (optional: for testing)
+            const income = document.getElementById('medianincome').value;
+            const proximity = document.getElementById('ocean_proximity').value;
+
+            // 2. Perform logic or API call here
+            console.log("Predict button clicked.");
+
+            // 3. Simple feedback for now
+            if(income === "" || proximity === "") {
+                alert("Please fill in the values before predicting.");
+            } else {
+                alert("Predict button clicked! \n(Backend integration required to show actual price)");
+            }
+        }
+    </script>
+
+</body>
+</html>
